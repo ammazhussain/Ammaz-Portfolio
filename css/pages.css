@@ -12,7 +12,7 @@ main{width:min(1000px,92vw);margin:56px auto 80px}
 h1,h2{font-family:Fraunces,serif;font-weight:600}
 h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.02em}
 .lede{margin-top:10px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
 .tile{display:block;background:var(--paper);padding:10px 10px 18px;box-shadow:0 14px 30px rgba(23,19,16,.12)}
 a.tile{transition:transform .35s,box-shadow .35s}
 a.tile:hover,a.tile:focus-visible{transform:translateY(-6px);box-shadow:0 26px 46px rgba(23,19,16,.22)}
@@ -26,20 +26,31 @@ h2{font-size:22px;margin:16px 8px 4px}
 @media (prefers-reduced-motion:reduce){a.tile{transition:none}}
 /* Noor: two large 2:3 screens and four small ones; the columns make both rows line up (2:1 overall) */
 .bento{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:8px;padding:8px;background:#122131}
-.bento img,.vault img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px}
+.bento img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px}
 .bento img{aspect-ratio:2/3}
 .bento img:nth-child(-n+2){grid-row:span 2}
-/* Family Vault: two PC screens stacked, two phones beside them */
-.vault{display:grid;grid-template-columns:2.04fr 1fr 1fr;gap:8px;padding:8px;background:#0c0d0e}
-.vault img{aspect-ratio:1857/912}
-.vault .phone{grid-row:span 2;aspect-ratio:auto;height:0;min-height:100%}
+/* Family Vault bento: the phones keep their full shape, the two PC screens fill the rest as crops.
+   Hovering any tile previews the whole screen. */
+.pic.vault{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px;overflow:visible;background:#2f7d63}
+.pic.vault img{position:relative;min-width:0;min-height:0;border-radius:5px;}
+.vault :is(.c1,.c2){object-position:left top}
+.vault .c1,.vault .z1{grid-area:1/1}
+.vault .c2,.vault .z2{grid-area:2/1}
+.vault .c3,.vault .z3{grid-area:1/2/3/3}
+.vault .c4,.vault .z4{grid-area:1/3/3/4}
+.vault .zone::after{content:none}
+
+/* each screen previews centred over a dimmed page */
+.pic.vault img.big,.stack img.big{position:fixed;inset:0;margin:auto;z-index:20;width:min(720px,80vw);height:auto;border-radius:10px;pointer-events:none;
+  opacity:0;visibility:hidden;transform:scale(.97);box-shadow:0 0 0 100vmax rgba(23,19,16,.6);transition:opacity .25s,transform .25s,visibility .25s}
+.pic.vault img.big.phone{width:auto;height:min(620px,72vh);min-height:0;aspect-ratio:auto}
+.vault:has(.z1:is(:hover,:focus)) .b1,.vault:has(.z2:is(:hover,:focus)) .b2,
+.vault:has(.z3:is(:hover,:focus)) .b3,.vault:has(.z4:is(:hover,:focus)) .b4{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.pic.vault img,.pic.vault img.big{transition:none}}
 .wide{width:100%;max-width:880px;justify-self:center}
 @media (max-width:760px){
   .bento{grid-template-columns:1fr 1fr}
   .bento img:nth-child(-n+2){grid-row:auto}
-  .vault{grid-template-columns:1fr 1fr}
-  .vault img{grid-column:1/-1}
-  .vault .phone{grid-column:auto;grid-row:auto;height:auto;min-height:0;aspect-ratio:626/1280}
 }
 
 /* FYP bento. 2.65 : 1 makes one 1.84 screen set as tall as two 1.39 sets stacked. The hover
@@ -48,7 +59,7 @@ h2{font-size:22px;margin:16px 8px 4px}
 .fyp h2{font-size:19px;margin:2px 4px 12px}
 .stack{position:relative;display:grid;grid-template-columns:2.65fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:2.62}
 .stack img{width:100%;height:100%;min-height:0;object-fit:contain;background:#F2F5F0;border-radius:8px;
-  border:1px solid var(--hair);transition:transform .4s,box-shadow .4s}
+  border:1px solid var(--hair);}
 .c1,.z1{grid-area:1/1/3/2}
 .c2,.z2{grid-area:1/2/2/3}
 .c3,.z3{grid-area:2/2/3/3}
@@ -60,9 +71,9 @@ h2{font-size:22px;margin:16px 8px 4px}
   background:var(--ink);color:var(--paper);padding:4px 8px;border-radius:4px}
 .stack img{position:relative}
 .stack:has(.zone:is(:hover,:focus)) .zone::after{opacity:0}
-.stack:has(.z1:is(:hover,:focus)) .c1{transform:scale(1.38);z-index:4;box-shadow:0 18px 40px rgba(23,19,16,.3)}
-.stack:has(.z2:is(:hover,:focus)) .c2{transform:scale(2.7);z-index:4;box-shadow:0 8px 18px rgba(23,19,16,.3)}
-.stack:has(.z3:is(:hover,:focus)) .c3{transform:scale(2.7);z-index:4;box-shadow:0 8px 18px rgba(23,19,16,.3)}
+.stack.erp:has(.z1:is(:hover,:focus)) .c1{transform:scale(1.38);z-index:4;box-shadow:0 18px 40px rgba(23,19,16,.3)}
+.stack.erp:has(.z2:is(:hover,:focus)) .c2{transform:scale(2.7);z-index:4;box-shadow:0 8px 18px rgba(23,19,16,.3)}
+.stack.erp:has(.z3:is(:hover,:focus)) .c3{transform:scale(2.7);z-index:4;box-shadow:0 8px 18px rgba(23,19,16,.3)}
 @media (max-width:760px){
   .stack{display:block;aspect-ratio:auto}
   .stack img{height:auto;margin-bottom:10px}
@@ -85,3 +96,27 @@ h2{font-size:22px;margin:16px 8px 4px}
 .stack.erp:has(.z2:is(:hover,:focus)) .c2,.stack.erp:has(.z3:is(:hover,:focus)) .c3,.stack.erp:has(.z4:is(:hover,:focus)) .c4{
   transform:scale(3.9);z-index:4;box-shadow:0 6px 14px rgba(23,19,16,.35)}
 @media (max-width:760px){.stack.erp{aspect-ratio:auto}}
+/* EasyRide bento: two full phones, then the splash stacked over the menu */
+.pic.phones{display:grid;grid-template-columns:1fr 1fr 1.35fr;grid-template-rows:minmax(0,1fr) minmax(0,2fr);gap:8px;padding:8px;background:#0b3a57}
+.pic.phones img{min-width:0;min-height:0;object-position:top;border-radius:8px}
+.phones img:nth-child(-n+2){grid-row:span 2}
+.phones img:nth-child(3){object-position:center}
+/* Wani bento: one large screen, five small, on a 3 x 3 grid */
+.pic.wani{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:#3a0c3c}
+.pic.wani img{min-width:0;min-height:0;border-radius:5px}
+.wani img:first-child{grid-area:1/1/3/3}
+/* CivicSense: residents large, three tiles beside it, each previewing centred over a dimmed page */
+.stack:not(.erp){grid-template-columns:773fr 187fr;grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:2.3}
+.stack:not(.erp) .c1,.stack:not(.erp) .z1{grid-area:1/1/4/2}
+.stack:not(.erp) .c2,.stack:not(.erp) .z2{grid-area:1/2/2/3}
+.stack:not(.erp) .c3,.stack:not(.erp) .z3{grid-area:2/2/3/3}
+.stack:not(.erp) .c4,.stack:not(.erp) .z4{grid-area:3/2/4/3}
+.stack:not(.erp) img.c4{object-fit:contain;object-position:center;background:#444}
+.stack img.big{width:min(820px,82vw);max-height:76vh;object-fit:contain}
+.stack:not(.erp) img.big.b4{width:min(1000px,84vw,118vh);max-height:none}
+.stack:not(.erp):has(.z1:is(:hover,:focus)) .b1,.stack:has(.z2:is(:hover,:focus)) .b2,.stack:has(.z3:is(:hover,:focus)) .b3,
+.stack:has(.z4:is(:hover,:focus)) .b4{opacity:1;visibility:visible;transform:none}
+@media (max-width:760px){.stack:not(.erp){aspect-ratio:auto}}
+@media (prefers-reduced-motion:reduce){.stack img.big{transition:none}}
+/* wait before previewing, so a pointer passing over a tile opens nothing */
+.vault:has(.zone:is(:hover,:focus)) img.big,.stack:has(.zone:is(:hover,:focus)) img.big{transition-delay:.5s}
