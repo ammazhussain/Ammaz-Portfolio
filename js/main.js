@@ -149,6 +149,7 @@ requestAnimationFrame(frame);
 
 /* ---------- card ---------- */
 const card = document.getElementById('card');
+let shown = 0;
 const shot     = card.querySelector('.shot'),
       shotPage = document.getElementById('shotPage'),
       shotVid  = document.getElementById('shotVid'),
@@ -156,6 +157,7 @@ const shot     = card.querySelector('.shot'),
       shotLogo = document.getElementById('shotLogo');
 function paint(i){
   const p = PROJECTS[i];
+  shown = i;
   document.getElementById('pTitle').textContent = p.title;
   document.getElementById('pDom').textContent   = `${p.year} — ${p.dom}`;
   document.getElementById('stack').textContent  = p.stack;
@@ -191,6 +193,17 @@ function stopWalk(){
 }
 card.addEventListener('mouseenter', startWalk);
 card.addEventListener('mouseleave', stopWalk);
+
+/* the whole card opens the project on show: client sites in a new tab, our own pages here */
+function openProject(){
+  const { url } = PROJECTS[shown];
+  if (url.startsWith('http')) window.open(url, '_blank', 'noopener');
+  else location.href = url;
+}
+card.tabIndex = 0;
+card.setAttribute('role', 'link');
+card.addEventListener('click', openProject);
+card.addEventListener('keydown', e => { if (e.key === 'Enter') openProject(); });
 document.getElementById('cTot').textContent = String(N).padStart(2,'0');
 paint(0);
 

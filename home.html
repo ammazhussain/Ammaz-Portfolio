@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ammaz Hussain — Portfolio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#E7E0D0;--ink:#171310;--muted:#736A5C;--paper:#FCFAF6;--bronze:#7E5A2B;--hair:rgba(23,19,16,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--ivory);color:var(--ink);
+  font-family:"Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 40px;height:62px;
+  border-bottom:1px solid var(--hair);font-size:13px;font-weight:600}
+header nav{display:flex;gap:28px}
+header nav a:hover{color:var(--bronze)}
+.intro{text-align:center;padding:8vh 24px 0}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,6vw,76px);line-height:1.05;letter-spacing:-.02em}
+.intro p{margin:18px auto 0;max-width:46ch;font-size:16px;line-height:1.6;color:var(--muted)}
+
+/* The rail is one quadratic curve across the page. Each hook sits at 1/8, 3/8, 5/8, 7/8 of
+   the width, so --y is the curve's height there. Change the curve and these together. */
+.line{position:relative;width:100%;margin:4vh 0 60px}
+.rope{position:absolute;top:0;left:0;width:100%;height:160px;overflow:visible}
+.rope path{fill:none;vector-effect:non-scaling-stroke}
+ul{display:grid;grid-template-columns:repeat(4,1fr);list-style:none}
+li{padding:calc(var(--y) - 10px) 14px 0;--y:41px}
+li:nth-child(2),li:nth-child(3){--y:76px}
+.hang{display:block;max-width:250px;margin:0 auto;transform-origin:50% 10px;animation:sway 6s ease-in-out infinite alternate}
+li:nth-child(even) .hang{animation-duration:7.5s;animation-direction:alternate-reverse}
+.hang::before{content:"";display:block;position:relative;z-index:1;width:12px;height:34px;margin:0 auto -12px;
+  border-radius:6px;background:linear-gradient(90deg,#7F6743,#E9DCBC 45%,#8C7048);box-shadow:0 2px 4px rgba(23,19,16,.25)}
+.tag{background:var(--paper);padding:10px 10px 0;box-shadow:0 14px 30px rgba(23,19,16,.14);
+  transition:transform .35s,box-shadow .35s;transform-origin:50% 0}
+.pic{display:flex;flex-direction:column;gap:4px;height:290px;overflow:hidden}
+.pic img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
+.pic svg{width:100%;height:100%}
+.tag h2{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-align:center;padding:16px 0 18px}
+a.hang{cursor:pointer}
+a.hang:hover,a.hang:focus-visible{animation-play-state:paused}
+a.hang:hover .tag,a.hang:focus-visible .tag{transform:scale(1.06);box-shadow:0 28px 50px rgba(23,19,16,.26)}
+a.hang:active .tag{transform:scale(1.02);box-shadow:0 14px 28px rgba(23,19,16,.22)}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}.tag{transition:none}}
+@media (max-width:760px){
+  header{padding:0 20px}
+  .rope{display:none}
+  ul{grid-template-columns:repeat(2,1fr)}
+  li,li:nth-child(2),li:nth-child(3){--y:5px;padding:0 8px 18px}
+.tag h2{font-size:20px}
+  .pic{height:200px}
+  .tag h2{font-size:18px;padding:12px 0}
+}
+@view-transition{navigation:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="home.html">Portfolio</a>
+  <nav>
+    <a href="assets/Ammaz-Hussain-CV.pdf" download>CV</a>
+    <a href="mailto:ammazammaz.ussain2002@gmail.com">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Ammaz Hussain</h1>
+    <p>Full-stack engineer in Islamabad. I ship production systems end to end: web, mobile, backend and databases.</p>
+  </div>
+
+  <div class="line">
+    <svg class="rope" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+          <stop offset="0" stop-color="#C2A877"/><stop offset="1" stop-color="#7F6743"/></linearGradient>
+      </defs>
+      <path d="M0 10Q50 150 100 10" transform="translate(0 4)" stroke="rgba(80,60,35,.14)" stroke-width="3"/>
+      <path d="M0 10Q50 150 100 10" stroke="url(#gold)" stroke-width="6"/>
+      <path d="M0 10Q50 150 100 10" transform="translate(0 -1.5)" stroke="rgba(255,247,226,.85)" stroke-width="1.2"/>
+    </svg>
+    <!-- Cards without an href are pages not built yet. -->
+    <ul>
+      <li><a class="hang" href="index.html"><div class="tag"><div class="pic"><img src="assets/optimus-medical-page.webp" alt="Optimus Medical website"><img src="assets/maken-brothers-page.webp" alt="Maken Brothers website"><img src="assets/lumilife-page.webp" alt="LumiLife website"></div><h2>Freelance</h2></div></a></li>
+      <li><a class="hang" href="experience.html"><div class="tag"><div class="pic"><img src="assets/erp-login.webp" alt=""><img src="assets/erp-dashboard.webp" alt=""><img src="assets/erp-invoices.webp" alt=""></div><h2>Experience</h2></div></a></li>
+      <li><a class="hang" href="university.html"><div class="tag"><div class="pic"><img src="assets/civic-home.webp" alt=""></div><h2>University</h2></div></a></li>
+      <li><a class="hang" href="personal.html"><div class="tag"><div class="pic"><img src="assets/noor-today.webp" alt=""><img src="assets/shot-skillsvault.webp" alt=""><img src="assets/vault-documents.webp" alt=""></div><h2>Personal</h2></div></a></li>
+    </ul>
+  </div>
+</main>
+
+</body>
+</html>
