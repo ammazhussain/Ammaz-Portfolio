@@ -1,0 +1,25 @@
+/* Shared motion: page-to-page crossfade, scroll reveals, staggered home cards. */
+@view-transition{navigation:auto}
+html{scroll-behavior:smooth}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-out .25s ease-in both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.7,.2,1) both}
+
+/* cards fade in on scroll; link cards only: an animated card becomes its own layer and would hide the hover previews of cards below it */
+@keyframes reveal{from{opacity:0}}
+@supports (animation-timeline:view()){
+  main a.tile{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+}
+
+/* home: hanging cards drop in one after another */
+@keyframes drop{from{opacity:0;translate:0 -24px}}
+.line li{animation:drop .8s cubic-bezier(.2,.7,.2,1) both}
+.line li:nth-child(2){animation-delay:.08s}.line li:nth-child(3){animation-delay:.16s}
+.line li:nth-child(4){animation-delay:.24s}.line li:nth-child(5){animation-delay:.32s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  main a.tile,.line li{animation:none!important}
+}

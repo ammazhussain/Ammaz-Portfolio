@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; ML — Ammaz Hussain</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+<header><a href="home.html">← Portfolio</a><nav><a href="assets/Ammaz-Hussain-CV.pdf" download>CV</a><a href="mailto:ammazammaz.ussain2002@gmail.com">Contact</a></nav></header>
+<main>
+<h1>AI &amp; ML</h1>
+<p class="lede">A soft launch: the models I have trained so far. Fuller write-ups are coming.</p>
+<div class="fyp">
+<h2>CivicSense image classifier · final year project</h2>
+<div class="stack ml"><img class="c1" src="assets/ml-curves.webp" alt="Training and validation accuracy and loss curves" loading="lazy"><img class="c2" src="assets/ml-confusion.webp" alt="Confusion matrix for garbage, normal and pothole" loading="lazy"><img class="c3" src="assets/ml-metrics.webp" alt="Precision, recall and F1 score per class" loading="lazy"><span class="zone z1" tabindex="0" aria-label="Show Training and validation accuracy and loss curves" data-name="Training curves"></span><span class="zone z2" tabindex="0" aria-label="Show Confusion matrix for garbage, normal and pothole" data-name="Confusion matrix"></span><span class="zone z3" tabindex="0" aria-label="Show Precision, recall and F1 score per class" data-name="Test results"></span><img class="big b1" src="assets/ml-curves.webp" alt="" loading="lazy"><img class="big b2" src="assets/ml-confusion.webp" alt="" loading="lazy"><img class="big b3" src="assets/ml-metrics.webp" alt="" loading="lazy"></div>
+<p class="note">Classifies a photo as pothole, garbage or normal, running on the phone as a TensorFlow Lite model. About 92% accuracy on a held-out test set, and 85–88% on real photos from Android phones in Rawalpindi and Islamabad. The app asks for 65% confidence and brightens dark photos first.</p>
+</div>
+<div class="grid">
+<a class="tile text" href="https://github.com/ammazhussain/Vehicle-Number-Plate-Recognition" target="_blank" rel="noopener"><h2>Vehicle number plate recognition</h2><p>Finds the plate in a photo with OpenCV edge and contour detection, then reads it with Tesseract OCR and logs the text with a timestamp.</p><p class="meta">Python · OpenCV · Tesseract · GitHub ↗</p></a><a class="tile text" href="https://github.com/ammazhussain/fitgenius-rag-chatbot" target="_blank" rel="noopener"><h2>FitGenius RAG fitness chatbot</h2><p>A RAG-based model: a local Mistral LLM served through Ollama is linked to a cleaned exercise dataset, with TF-IDF and FAISS retrieval, so every answer is grounded in the data.</p><p class="meta">Python · Flask · FAISS · Ollama · GitHub ↗</p></a><a class="tile wide text" href="https://github.com/ammazhussain/Neural-Network-Fuzzy-Logic-Final-Project" target="_blank" rel="noopener"><h2>Air quality classifier (ANFIS)</h2><p>A neuro-fuzzy model with 16 rules over four pollutants, trained in PyTorch, 90% test accuracy, with a GUI.</p><p class="meta">Python · PyTorch · Fuzzy logic · GitHub ↗</p></a>
+</div>
+</main>
+</body>
+</html>

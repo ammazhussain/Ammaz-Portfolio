@@ -27,7 +27,8 @@ h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,6vw,76px);lin
 .rope{position:absolute;top:0;left:0;width:100%;height:160px;overflow:visible}
 .rope path{fill:none;vector-effect:non-scaling-stroke}
 /* Hangers slide along the fixed rail; the script keeps each one on the curve. */
-ul{display:flex;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:44px;scrollbar-width:none}
+/* the rail scrolls, so it clips: the padding holds the hover shadow, the margin takes the space back */
+ul{display:flex;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:120px;margin-bottom:-76px;scrollbar-width:none}
 li{flex:0 0 22.5%;padding:calc(var(--y) - 10px) 14px 0;--y:41px}
 li:nth-child(2),li:nth-child(3){--y:76px}
 .hang{display:block;max-width:250px;margin:0 auto;transform-origin:50% 10px;animation:sway 6s ease-in-out infinite alternate}
@@ -39,6 +40,9 @@ li:nth-child(even) .hang{animation-duration:7.5s;animation-direction:alternate-r
 .pic{display:flex;flex-direction:column;gap:4px;height:290px;overflow:hidden}
 .pic img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
 .pic svg{width:100%;height:100%}
+/* Personal: two Noor phones over the wide Family Vault screen */
+.pic.duo{display:grid;gap:4px;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+.pic.duo img:nth-child(3){grid-column:1/3}
 .tag h2{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-align:center;padding:16px 0 18px}
 a.hang{cursor:pointer}
 a.hang:hover,a.hang:focus-visible{animation-play-state:paused}
@@ -49,14 +53,14 @@ a.hang:active .tag{transform:scale(1.02);box-shadow:0 14px 28px rgba(23,19,16,.2
 @media (max-width:760px){
   header{padding:0 20px}
   .rope{display:none}
-  ul{display:grid;grid-template-columns:repeat(2,1fr);padding-bottom:0}
+  ul{display:grid;grid-template-columns:repeat(2,1fr);padding-bottom:0;margin-bottom:0}
   li,li:nth-child(2),li:nth-child(3){--y:5px;padding:0 8px 18px}
 .tag h2{font-size:20px}
   .pic{height:200px}
   .tag h2{font-size:18px;padding:12px 0}
 }
-@view-transition{navigation:auto}
 </style>
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 
@@ -84,13 +88,12 @@ a.hang:active .tag{transform:scale(1.02);box-shadow:0 14px 28px rgba(23,19,16,.2
       <path d="M0 10Q50 150 100 10" stroke="url(#gold)" stroke-width="6"/>
       <path d="M0 10Q50 150 100 10" transform="translate(0 -1.5)" stroke="rgba(255,247,226,.85)" stroke-width="1.2"/>
     </svg>
-    <!-- Cards without an href are pages not built yet. -->
-    <ul>
+        <ul>
       <li><a class="hang" href="index.html"><div class="tag"><div class="pic"><img src="assets/optimus-medical-page.webp" alt="Optimus Medical website"><img src="assets/maken-brothers-page.webp" alt="Maken Brothers website"><img src="assets/lumilife-page.webp" alt="LumiLife website"></div><h2>Freelance</h2></div></a></li>
-      <li><a class="hang" href="experience.html"><div class="tag"><div class="pic"><img src="assets/erp-login.webp" alt=""><img src="assets/erp-dashboard.webp" alt=""><img src="assets/erp-invoices.webp" alt=""></div><h2>Experience</h2></div></a></li>
-      <li><a class="hang" href="university.html"><div class="tag"><div class="pic"><img src="assets/civic-splash.webp" alt="CivicSense splash screen" style="object-fit:contain;object-position:center;background:#38a302"></div><h2>University</h2></div></a></li>
-      <li><a class="hang" href="personal.html"><div class="tag"><div class="pic"><img src="assets/noor-today.webp" alt=""><img src="assets/shot-skillsvault.webp" alt=""><img src="assets/vault-documents.webp" alt=""></div><h2>Personal</h2></div></a></li>
-      <li><div class="hang"><div class="tag"><div class="pic"><svg viewBox="0 0 230 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="230" height="290" fill="#171310"/><g stroke="#7E5A2B" stroke-width="1.2" fill="none"><path d="M50 85L115 60M50 85L115 120M50 85L115 180M50 145L115 60M50 145L115 120M50 145L115 180M50 145L115 230M50 205L115 120M50 205L115 180M50 205L115 230M115 60L180 115M115 120L180 115M115 180L180 115M115 230L180 115M115 60L180 175M115 120L180 175M115 180L180 175M115 230L180 175"/></g><g fill="#E7E0D0"><circle cx="50" cy="85" r="8"/><circle cx="50" cy="145" r="8"/><circle cx="50" cy="205" r="8"/><circle cx="115" cy="60" r="8"/><circle cx="115" cy="120" r="8"/><circle cx="115" cy="180" r="8"/><circle cx="115" cy="230" r="8"/><circle cx="180" cy="115" r="8"/><circle cx="180" cy="175" r="8"/></g></svg></div><h2>AI &amp; ML</h2></div></div></li>
+      <li><a class="hang" href="experience.html"><div class="tag"><div class="pic"><img src="assets/erp-login.webp" alt="Himmeltek ERP sign in"><img src="assets/erp-dashboard.webp" alt="Himmeltek ERP dashboard"><img src="assets/talkpool-dashboard.webp" alt="Talkpool dashboard"></div><h2>Experience</h2></div></a></li>
+      <li><a class="hang" href="university.html"><div class="tag"><div class="pic"><img src="assets/university-card.webp" alt="CivicSense app and gym website"></div><h2>University</h2></div></a></li>
+      <li><a class="hang" href="personal.html"><div class="tag"><div class="pic"><img src="assets/personal-card.webp" alt="Noor, Family Vault and Skill Vault"></div><h2>Personal</h2></div></a></li>
+      <li><a class="hang" href="ai.html"><div class="tag"><div class="pic"><img src="assets/ai-card.webp" alt="Model training curves, confusion matrix and test results"></div><h2>AI &amp; ML</h2></div></a></li>
     </ul>
   </div>
 </main>
@@ -114,6 +117,13 @@ rail.addEventListener('wheel',e=>{
   e.preventDefault();rail.scrollLeft=to;
 },{passive:false});
 hang();
+// cards navigate without an href, so the browser shows no URL bar on hover; the href stays as the no-JS fallback
+for(const a of document.querySelectorAll('a.hang[href]')){
+  const url=a.getAttribute('href');a.removeAttribute('href');
+  a.setAttribute('role','link');a.tabIndex=0;
+  a.onclick=e=>e.ctrlKey||e.metaKey?open(url):location.assign(url);
+  a.onkeydown=e=>e.key==='Enter'&&location.assign(url);
+}
 </script>
 
 </body>
