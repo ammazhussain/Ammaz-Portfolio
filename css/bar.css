@@ -1,0 +1,37 @@
+/* Shared by home and the section pages: top bar and Get in touch screen. */
+/* same bar as the Freelance page (css/styles.css) */
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 40px;height:62px;
+  border-bottom:1px solid var(--hair);font-size:12.5px;font-weight:400;flex-wrap:nowrap;
+  background:linear-gradient(180deg,rgba(231,224,208,.94),rgba(231,224,208,.8))}
+.mark{display:flex;gap:12px;white-space:nowrap}
+header nav{display:flex;align-items:center;gap:24px;font-weight:600;white-space:nowrap}
+header nav a:hover{color:var(--bronze)}
+header nav .hbtn{font-weight:500;padding:9px 17px;border:1px solid var(--ink);transition:background .28s,color .28s}
+header nav .hbtn:hover{background:var(--ink);color:var(--paper)}
+/* Get in touch screen: slides up like the Freelance page panel */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow-y:auto;
+  padding:80px clamp(40px,7vw,130px);color:var(--ink);
+  background:radial-gradient(120% 80% at 78% 0%,rgba(212,188,146,.34),transparent 62%),
+    radial-gradient(90% 70% at 8% 100%,rgba(174,184,148,.2),transparent 60%),#EFE9DB;
+  translate:0 101%;transition:translate .7s cubic-bezier(.66,0,.16,1),display .7s allow-discrete,overlay .7s allow-discrete}
+dialog[open]{translate:0;display:flex;flex-direction:column;justify-content:safe center}
+@starting-style{dialog[open]{translate:0 101%}}
+body:has(dialog[open]){overflow:hidden}
+.close{position:fixed;top:14px;right:40px;font:500 12.5px "Instrument Sans",sans-serif;padding:9px 17px;
+  border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.close:hover{background:var(--ink);color:var(--paper)}
+dialog h3{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.022em;margin-bottom:24px;position:relative;top:-32px}
+.brief a{color:var(--bronze);font-weight:600}
+.brief a:hover{text-decoration:underline}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px clamp(48px,7vw,120px);align-items:start}
+.brief{max-width:56ch;font-size:17px;line-height:1.7;color:var(--muted)}
+.links{list-style:none;border-top:1px solid var(--hair)}
+.links a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.links span{color:var(--muted)}
+.links a:hover,.links a:hover span{color:var(--bronze)}
+@media (max-width:960px){.cols{grid-template-columns:1fr}dialog{padding:86px 26px 64px}.close{top:11px;right:20px}}
+@media (prefers-reduced-motion:reduce){dialog{transition:none}}
+@media (max-width:760px){
+  header{padding:0 20px;height:56px}
+  header nav{gap:16px}
+}

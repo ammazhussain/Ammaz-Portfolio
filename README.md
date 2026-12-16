@@ -11,7 +11,8 @@ No build step, no dependencies. Open `index.html` in a browser.
 ## Structure
 
 ```
-index.html          markup only
+index.html          portfolio home
+freelance.html      freelance timeline
 css/styles.css      all styling
 js/main.js          scroll engine, arc maths, panels, mobile list
 data/projects.js    the project list — edit this to add work
@@ -59,7 +60,7 @@ branch `main`, folder `/ (root)`. The site will be at:
 https://ammazhussain.github.io/Ammaz-Portfolio/
 ```
 
-All asset paths in `index.html` are relative (`css/styles.css`, not
+All asset paths in the pages are relative (`css/styles.css`, not
 `/css/styles.css`), so it works from that subpath without changes. If you
 later move to a custom domain at the root, they still work.
 

@@ -239,7 +239,7 @@ foot.className = 'mfoot';
 foot.innerHTML =
   `<h3>Have a project in mind?</h3>
    <p>Taking on two clients at a time. Tell me what you are building.</p>
-   <a href="mailto:ammazammaz.ussain2002@gmail.com">Start a project <i>&rarr;</i></a>`;
+   <a href="mailto:ammazammaz.ussain2002@gmail.com?subject=Quote%20enquiry&amp;body=Hi%20Ammaz%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20a%20quote%20for%20a%20project.%0D%0A%0D%0AAbout%20me%20or%20my%20business%3A%0D%0AWhat%20I%20need%3A%0D%0ARoughly%20how%20many%20pages%3A%0D%0AWhen%20I%20would%20like%20it%20ready%3A%0D%0ABudget%20range%3A%0D%0A%0D%0ALooking%20forward%20to%20hearing%20from%20you.%0D%0A%0D%0AThank%20you%2C%0D%0A">Start a project <i>&rarr;</i></a>`;
 mlist.appendChild(foot);
 
 /* ---------- panels ---------- */

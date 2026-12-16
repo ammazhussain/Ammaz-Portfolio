@@ -1,0 +1,36 @@
+/* Pip, the guide in the bottom-right corner. */
+.peg{position:fixed;right:12px;bottom:6px;z-index:15;width:150px}
+
+.peg button{border:0;background:none;cursor:pointer;font:inherit}
+.peg-body{display:block;width:150px;padding:0;transform-origin:50% 90%}
+.peg model-viewer{display:block;width:100%;height:180px;pointer-events:none;background:transparent;--poster-color:transparent}
+.peg-say{position:absolute;right:calc(100% - 4px);bottom:104px;width:max-content;max-width:min(270px,calc(100vw - 180px));
+  padding:13px 20px 16px;border-radius:3px;background:rgba(252,250,246,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#171310;font:500 14px/1.55 "Instrument Sans",sans-serif;
+  border-top:3px solid #B39764;box-shadow:0 14px 30px rgba(23,19,16,.16);opacity:0;visibility:hidden;translate:0 8px;scale:.94;transform-origin:100% 100%;
+  transition:opacity .25s,translate .25s,scale .25s,visibility .25s}
+.peg-say::before{content:"Pip";display:block;margin-bottom:3px;font:600 15px Fraunces,serif;color:#7E5A2B}
+/* the curved tail of a speech bubble, pointing down at Pip */
+.peg-say::after{content:"";position:absolute;right:14px;top:100%;width:28px;height:18px;background:rgba(252,250,246,.75);
+  clip-path:polygon(0 0,75% 0,100% 100%)}
+.peg-say.show{opacity:1;visibility:visible;translate:0;scale:1}
+.peg-x{position:absolute;top:0;right:0;width:22px;height:22px;color:#736A5C;font-size:16px!important;opacity:0}
+.peg:hover .peg-x,.peg-x:focus-visible{opacity:1}
+
+.peg-body.spin{animation:peg-spin 1s ease-in-out}
+.peg-body.moonwalk{animation:peg-moon 3s linear}
+.peg-body.peek{animation:peg-peek 3s ease-in-out}
+.peg-body.upside{animation:peg-hang 3.2s ease-in-out}
+@keyframes peg-spin{50%{translate:0 -20px}to{rotate:y 1080deg}}
+@keyframes peg-moon{45%{translate:-160px}55%{translate:-160px;scale:-1 1}99%{scale:-1 1}}
+@keyframes peg-peek{20%,45%{translate:0 115%}60%{translate:0 55%}75%{translate:0 115%}}
+@keyframes peg-hang{25%,75%{rotate:180deg;translate:0 -70px}}
+/* phones, upright or sideways: a smaller Pip and bubble, so less of the page is covered */
+@media (max-width:760px),(max-height:500px){
+  .peg{right:4px;bottom:2px}
+  .peg,.peg-body{width:58px}
+  .peg model-viewer{height:70px}
+  .peg-say{bottom:58px;max-width:min(190px,calc(100vw - 90px));padding:8px 11px 9px;font-size:11.5px;line-height:1.45}
+  .peg-say::before{font-size:12px;margin-bottom:1px}
+  .peg-say::after{width:16px;height:11px;right:10px}
+  .peg-x{opacity:1;top:-14px;right:-2px}
+}

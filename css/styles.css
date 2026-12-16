@@ -240,5 +240,14 @@ nav .nav-item:last-of-type{border-bottom:1px solid var(--hair)}
 .back{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
 .back:hover{color:var(--bronze)}
 header .mark{margin-right:auto}
+/* a dot between the back link and the name */
+.back+.mark{margin-left:-12px}
+.back+.mark::before{content:"";align-self:center;flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+/* pricing rows: what it is, how long, what it costs */
+.grid li{align-items:center}
+.grid li b{display:block;font-weight:600;color:var(--ink);line-height:1.5}
+.grid li small{display:block;font-size:12px;line-height:1.5}
+.grid li>span:last-child{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .card{cursor:pointer}
 .card:focus-visible{outline:2px solid var(--bronze);outline-offset:6px}
+.grid p a.alt{color:var(--ink);text-decoration:underline;white-space:nowrap}
