@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#171310"/>
+  <!-- the line, a paper tag with an A, and the brass peg holding it -->
+  <path d="M2 14Q32 28 62 14" fill="none" stroke="#B39764" stroke-width="3.5"/>
+  <g transform="rotate(-6 32 22)">
+    <rect x="14" y="22" width="36" height="35" rx="3" fill="#FCFAF6"/>
+    <path d="M22 51L32 29L42 51M26 44H38" fill="none" stroke="#171310" stroke-width="5.5" stroke-linejoin="round"/>
+    <rect x="27.5" y="11" width="9" height="19" rx="4" fill="#E9DCBC" stroke="#7F6743" stroke-width="2"/>
+  </g>
+</svg>

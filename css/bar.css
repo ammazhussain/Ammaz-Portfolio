@@ -35,3 +35,10 @@ dialog h3{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,3.4vw,
   header{padding:0 20px;height:56px}
   header nav{gap:16px}
 }
+/* phones: once the screen has slid up, hide the page behind it and colour the canvas to match,
+   otherwise it peeks out around the browser’s floating address bar */
+@media (max-width:760px){
+  dialog{height:100lvh;bottom:auto}
+  body:has(#touch[open]){background:#EFE9DB;transition:background-color 0s .7s}
+  body:has(#touch[open])>:is(header,main){visibility:hidden;transition:visibility 0s .7s}
+}

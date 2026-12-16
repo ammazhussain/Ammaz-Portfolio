@@ -251,3 +251,5 @@ header .mark{margin-right:auto}
 .card{cursor:pointer}
 .card:focus-visible{outline:2px solid var(--bronze);outline-offset:6px}
 .grid p a.alt{color:var(--ink);text-decoration:underline;white-space:nowrap}
+/* phones: no name or dot in the bar, so it has room to breathe */
+@media (max-width:760px){header .mark{display:none}header{justify-content:space-between}}

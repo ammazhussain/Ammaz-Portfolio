@@ -11,8 +11,8 @@ No build step, no dependencies. Open `index.html` in a browser.
 ## Structure
 
 ```
-index.html          portfolio home
-freelance.html      freelance timeline
+index.html          freelance timeline (the landing page)
+home.html           portfolio: the hanging cards
 css/styles.css      all styling
 js/main.js          scroll engine, arc maths, panels, mobile list
 data/projects.js    the project list — edit this to add work

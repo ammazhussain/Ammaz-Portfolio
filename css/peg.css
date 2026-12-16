@@ -24,13 +24,3 @@
 @keyframes peg-moon{45%{translate:-160px}55%{translate:-160px;scale:-1 1}99%{scale:-1 1}}
 @keyframes peg-peek{20%,45%{translate:0 115%}60%{translate:0 55%}75%{translate:0 115%}}
 @keyframes peg-hang{25%,75%{rotate:180deg;translate:0 -70px}}
-/* phones, upright or sideways: a smaller Pip and bubble, so less of the page is covered */
-@media (max-width:760px),(max-height:500px){
-  .peg{right:4px;bottom:2px}
-  .peg,.peg-body{width:58px}
-  .peg model-viewer{height:70px}
-  .peg-say{bottom:58px;max-width:min(190px,calc(100vw - 90px));padding:8px 11px 9px;font-size:11.5px;line-height:1.45}
-  .peg-say::before{font-size:12px;margin-bottom:1px}
-  .peg-say::after{width:16px;height:11px;right:10px}
-  .peg-x{opacity:1;top:-14px;right:-2px}
-}

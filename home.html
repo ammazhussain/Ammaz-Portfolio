@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ammaz Hussain — Portfolio</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#E7E0D0;--ink:#171310;--muted:#736A5C;--paper:#FCFAF6;--bronze:#7E5A2B;--hair:rgba(23,19,16,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--ivory);color:var(--ink);
+  font-family:"Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+.intro{text-align:center;padding:8vh 24px 0}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,6vw,76px);line-height:1.05;letter-spacing:-.02em}
+.intro p{margin:18px auto 0;max-width:46ch;font-size:16px;line-height:1.6;color:var(--muted)}
+
+/* The rail is one quadratic curve across the page. Each hook sits at 1/8, 3/8, 5/8, 7/8 of
+   the width, so --y is the curve's height there. Change the curve and these together. */
+.line{position:relative;width:100%;margin:4vh 0 60px}
+.rope{position:absolute;top:0;left:0;width:100%;height:160px;overflow:visible}
+.rope path{fill:none;vector-effect:non-scaling-stroke}
+/* Hangers slide along the fixed rail; the script keeps each one on the curve. */
+/* the rail scrolls, so it clips: the padding holds the hover shadow, the margin takes the space back */
+.line ul{display:flex;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:120px;margin-bottom:-76px;scrollbar-width:none}
+.line li{flex:0 0 22.5%;padding:calc(var(--y) - 10px) 14px 0;--y:41px}
+.line li:nth-child(2),.line li:nth-child(3){--y:76px}
+.hang{display:block;max-width:250px;margin:0 auto;transform-origin:50% 10px;animation:sway 6s ease-in-out infinite alternate}
+.line li:nth-child(even) .hang{animation-duration:7.5s;animation-direction:alternate-reverse}
+.hang::before{content:"";display:block;position:relative;z-index:1;width:12px;height:34px;margin:0 auto -12px;
+  border-radius:6px;background:linear-gradient(90deg,#7F6743,#E9DCBC 45%,#8C7048);box-shadow:0 2px 4px rgba(23,19,16,.25)}
+.tag{background:var(--paper);padding:10px 10px 0;box-shadow:0 14px 30px rgba(23,19,16,.14);
+  transition:transform .35s,box-shadow .35s;transform-origin:50% 0}
+.pic{display:flex;flex-direction:column;gap:4px;height:290px;overflow:hidden}
+.pic img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
+.pic svg{width:100%;height:100%}
+/* Personal: two Noor phones over the wide Family Vault screen */
+.pic.duo{display:grid;gap:4px;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+.pic.duo img:nth-child(3){grid-column:1/3}
+.tag h2{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-align:center;padding:16px 0 18px}
+a.hang{cursor:pointer}
+a.hang:hover,a.hang:focus-visible{animation-play-state:paused}
+a.hang:hover .tag,a.hang:focus-visible .tag{transform:scale(1.06);box-shadow:0 28px 50px rgba(23,19,16,.26)}
+a.hang:active .tag{transform:scale(1.02);box-shadow:0 14px 28px rgba(23,19,16,.22)}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}.tag{transition:none}}
+@media (max-width:760px){
+  .rope{display:none}
+  .line ul{display:grid;grid-template-columns:repeat(2,1fr);padding-bottom:0;margin-bottom:0}
+  .line li,.line li:nth-child(2),.line li:nth-child(3){--y:5px;padding:0 8px 18px}
+.tag h2{font-size:20px}
+  .pic{height:200px}
+  .tag h2{font-size:18px;padding:12px 0}
+}
+/* tall windows: the whole page fits, so lock the scroll. Shorter ones still need it. */
+@media (min-width:761px) and (min-height:860px){body{height:100dvh;min-height:0;overflow:hidden}}
+</style>
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/bar.css">
+<link rel="stylesheet" href="css/peg.css">
+</head>
+<body>
+
+<header>
+  <div class="mark"><strong>Portfolio</strong></div>
+  <nav>
+    <a href="assets/Ammaz-Hussain-CV.pdf" download>CV</a>
+    <a href="mailto:ammazammaz.ussain2002@gmail.com" class="hbtn">Get in touch</a>
+  </nav>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Ammaz Hussain</h1>
+    <p>Full-stack engineer in Islamabad. I ship production systems end to end: web, mobile, backend, databases and AI.</p>
+  </div>
+
+  <div class="line">
+    <svg class="rope" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+          <stop offset="0" stop-color="#C2A877"/><stop offset="1" stop-color="#7F6743"/></linearGradient>
+      </defs>
+      <path d="M0 10Q50 150 100 10" transform="translate(0 4)" stroke="rgba(80,60,35,.14)" stroke-width="3"/>
+      <path d="M0 10Q50 150 100 10" stroke="url(#gold)" stroke-width="6"/>
+      <path d="M0 10Q50 150 100 10" transform="translate(0 -1.5)" stroke="rgba(255,247,226,.85)" stroke-width="1.2"/>
+    </svg>
+        <ul>
+      <li><a class="hang" href="index.html"><div class="tag"><div class="pic"><img src="assets/optimus-medical-page.webp" alt="Optimus Medical website"><img src="assets/maken-brothers-page.webp" alt="Maken Brothers website"><img src="assets/lumilife-page.webp" alt="LumiLife website"></div><h2>Freelance</h2></div></a></li>
+      <li><a class="hang" href="experience.html"><div class="tag"><div class="pic"><img src="assets/erp-login.webp" alt="Himmeltek ERP sign in"><img src="assets/erp-dashboard.webp" alt="Himmeltek ERP dashboard"><img src="assets/talkpool-dashboard.webp" alt="Talkpool dashboard"></div><h2>Experience</h2></div></a></li>
+      <li><a class="hang" href="university.html"><div class="tag"><div class="pic"><img src="assets/university-card.webp" alt="CivicSense app and gym website"></div><h2>University</h2></div></a></li>
+      <li><a class="hang" href="personal.html"><div class="tag"><div class="pic"><img src="assets/personal-card.webp" alt="Noor, Family Vault and Skill Vault"></div><h2>Personal</h2></div></a></li>
+      <li><a class="hang" href="ai.html"><div class="tag"><div class="pic"><img src="assets/ai-card.webp" alt="Model training curves, confusion matrix and test results"></div><h2>AI &amp; ML</h2></div></a></li>
+    </ul>
+  </div>
+</main>
+
+<script>
+const rail=document.querySelector('.line ul'),wide=matchMedia('(min-width:761px)');
+function hang(){
+  const box=rail.getBoundingClientRect();
+  for(const li of rail.children){
+    if(!wide.matches){li.style.removeProperty('--y');continue}
+    const r=li.getBoundingClientRect(),t=Math.min(1,Math.max(0,(r.left+r.width/2-box.left)/box.width));
+    li.style.setProperty('--y',10+280*t*(1-t)+'px'); // same curve as the rope path
+  }
+}
+rail.addEventListener('scroll',hang,{passive:true});
+addEventListener('resize',hang);
+// a mouse wheel only scrolls vertically, so turn it sideways while the rail has room
+rail.addEventListener('wheel',e=>{
+  const to=rail.scrollLeft+e.deltaY;
+  if(!wide.matches||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||(e.deltaY<0?rail.scrollLeft<=0:rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-1))return;
+  e.preventDefault();rail.scrollLeft=to;
+},{passive:false});
+hang();
+// cards navigate without an href, so the browser shows no URL bar on hover; the href stays as the no-JS fallback
+for(const a of document.querySelectorAll('a.hang[href]')){
+  const url=a.getAttribute('href');a.removeAttribute('href');
+  a.setAttribute('role','link');a.tabIndex=0;
+  a.onclick=e=>e.ctrlKey||e.metaKey?open(url):location.assign(url);
+  a.onkeydown=e=>e.key==='Enter'&&location.assign(url);
+}
+</script>
+
+<script src="js/bar.js"></script>
+<script src="js/peg.js" defer></script>
+</body>
+</html>

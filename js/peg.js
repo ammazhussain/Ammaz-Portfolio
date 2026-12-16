@@ -2,10 +2,11 @@
 // Scripted, not a live AI: the site is static, so there is nowhere safe to keep an API key.
 (()=>{
 if(sessionStorage.pegGone)return;
+if(matchMedia('(max-width:760px),(max-height:500px)').matches)return; // no Pip on phones
 const page=location.pathname.split('/').pop().replace('.html','')||'index';
 
 const INTRO={
-  index:'Hi, I’m Pip. I look after things around here. Point at a card and I’ll tell you what’s on it, or tap me for a tour.',
+  home:'Hi, I’m Pip. I look after things around here. Point at a card and I’ll tell you what’s on it, or tap me for a tour.',
   experience:'This is the day-job shelf. Tap me and I’ll walk you through it.',
   university:'University days. There’s a trophy in here somewhere. Tap me.',
   personal:'Things built for home, not for a boss. Tap me for the tour.',
