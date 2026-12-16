@@ -1,7 +1,7 @@
 # Ammaz Portfolio — architecture notes
 
 A single-page portfolio. No build step, no dependencies, no framework. Open
-`index.html` in a browser and it runs.
+`freelance.html` in a browser and it runs.
 
 On desktop the page does not scroll. Scrolling is intercepted and drives a
 virtual scroll engine that moves a timeline of projects along concentric arcs.
@@ -13,17 +13,17 @@ Below 960px the arc is thrown away and the browser scrolls a plain card list.
 
 | File | Owns |
 |---|---|
-| `index.html` | Markup only. Static chrome: header, left column, the desktop card shell, the three panels, the close button. Every dynamic node is created in JS. No inline styles, no inline scripts. |
+| `freelance.html` | Markup only. Static chrome: header, left column, the desktop card shell, the three panels, the close button. Every dynamic node is created in JS. No inline styles, no inline scripts. |
 | `css/styles.css` | All styling. Tokens in `:root`, the `@media (max-width:960px)` mobile block, the reduced-motion block. |
 | `js/main.js` | The scroll engine, arc geometry, the frame loop, card painting, the mobile list, and the panels. |
 | `data/projects.js` | The project list. A plain `const PROJECTS = [...]`, loaded before `main.js`. |
 | `README.md` | Human-facing: how to add a project, what each field does. |
 
-`index.html` loads them as `css/styles.css`, `data/projects.js`, `js/main.js`,
+`freelance.html` loads them as `css/styles.css`, `data/projects.js`, `js/main.js`,
 in that order, both scripts `defer`. **`data/projects.js` must load before
 `js/main.js`** — `main.js` reads `PROJECTS` at top level with no guard.
 
-The directory layout and the paths in `index.html` must agree. If you flatten
+The directory layout and the paths in `freelance.html` must agree. If you flatten
 the files to the root or move them again, change both — a mismatch renders an
 unstyled, scriptless page with no console error to point at the cause.
 
